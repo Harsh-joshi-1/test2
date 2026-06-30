@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-slate-100 font-sans antialiased;
+  }
+  
+  ::selection {
+    background-color: #8b5cf6;
+    color: #ffffff;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-slate-800/40 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-lg transition-all duration-300 hover:border-slate-700/80 hover:shadow-2xl;
+}
+
+.glass-input {
+  @apply bg-slate-950/40 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-200;
+}
+
+.glass-btn-primary {
+  @apply bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-brand-500/20 hover:shadow-brand-500/35;
+}
+
+.glass-btn-secondary {
+  @apply bg-slate-900 border border-slate-800 hover:bg-slate-800/60 text-slate-300 hover:text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300 transform active:scale-95;
+}
+
+.glass-btn-danger {
+  @apply bg-red-950/40 border border-red-900/60 hover:bg-red-900/40 text-red-200 hover:text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300 transform active:scale-95;
+}
+
+.glass-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border;
+}
+
+/* Animation utilities */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Printable payslip styling */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+}
